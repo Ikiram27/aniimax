@@ -182,6 +182,22 @@ fn solve_level_up(items: &[ProductionItem], counts: &FacilityCounts, level_up: &
     (stocked, PACE_UNIT / pace)
 }
 
+#[test]
+fn exact_level_up_rv22_plate_bottleneck() {
+    use aniimax::models::{Worker, Workers};
+
+    let mut items = load_items().unwrap();
+    let requirements = load_aniimo_requirements(Path::new("data")).unwrap();
+    let mut workers = Workers::new();
+    workers.set("Chimney Kiln", Worker::new(3, false));
+    workers.apply(&requirements, &mut items);
+    let counts = FacilityCounts::only(&[("Chimney Kiln", 4, 4)]);
+    let cost = level_up(&[("microcrystalline_ore_plate", 1320.0)], &[("sintered_ore_brick", 1320.0 * 4.0 * 8.0)]);
+    let (_, seconds) = solve_level_up(&items, &counts, &cost);
+    let expected = 1320.0 * (4.0 * 41.0 + 41.0) / 4.0;
+    assert!((seconds - expected).abs() < 1.0, "{seconds} vs {expected}");
+}
+
 // With the items already in stock, a level-up is only coins: the time is the coins still needed
 // over the best coin rate.
 #[test]

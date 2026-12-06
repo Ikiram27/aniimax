@@ -311,7 +311,11 @@ fn test_grower_steps_cover_every_crop_and_tree() {
 fn test_unverified_list_names_real_recipes() {
     let Some(items) = load_items() else { return };
     let listed = aniimax::data::load_unverified(Path::new("data")).expect("Failed to load unverified.csv");
-    assert!(!listed.is_empty());
+    assert!(aniimax::data::parse_unverified("name, facility\n").unwrap().is_empty());
+    assert_eq!(
+        aniimax::data::parse_unverified("name, facility\nquick_scales, Floral Windmill\n").unwrap(),
+        vec![("quick_scales".to_string(), "Floral Windmill".to_string())]
+    );
     for (name, facility) in &listed {
         let item = items
             .iter()

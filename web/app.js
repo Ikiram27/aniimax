@@ -2677,6 +2677,8 @@ function showAniimoSetup() {
 
 const ITEM_NAMES = {
     coins: 'Home Coins',
+    advanced_gemstone_dust: 'Premium Gemstone Dust',
+    gold_speck_cap: 'Gold-Speck Cap',
     wood_block: 'Wood Blocks',
     mineral_sand: 'Mineral Sand',
     umbral_sweet_and_spicy_sauce: 'Umbral Sweet and Spicy Sauce',

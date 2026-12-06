@@ -5,6 +5,15 @@ import { simpleSetup } from '../web/facility-config.js';
 
 const countAt = (homeLevel, facility) => simpleSetup(homeLevel).facilities[facility][0].count;
 
+test('Quick Agave unlocks at RV 21 alongside Farmland 8', () => {
+    assert.equal(simpleSetup(20).modules.ecological_module, 8);
+    assert.equal(simpleSetup(20).facilities.Farmland[0].level, 7);
+    for (const rv of [21, 22]) {
+        assert.equal(simpleSetup(rv).modules.ecological_module, 9);
+        assert.equal(simpleSetup(rv).facilities.Farmland[0].level, 8);
+    }
+});
+
 test('RV 14 applies the confirmed facility count increases', () => {
     const expected = {
         Well: 3,
